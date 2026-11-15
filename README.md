@@ -1,5 +1,9 @@
 # Template — appli Python native pour CardputerZero
 
+![L'appli d'exemple « Mon App » dans le lanceur de la CardputerZero](docs/screenshot.jpg)
+
+> Projet indépendant, non affilié à M5Stack.
+
 Template de départ pour écrire une **appli Python native** sur la **M5Stack CardputerZero** (Raspberry Pi CM0, Linux) :
 
 - ✅ dessine directement sur l'écran LCD (framebuffer `/dev/fb0`, 320×170) avec Pillow ;
@@ -51,7 +55,7 @@ Template de départ pour écrire une **appli Python native** sur la **M5Stack Ca
    APP_ID=meteo            # minuscules, chiffres, tirets
    APP_NAME="Météo"
    APP_DESC="Petite station météo"
-   MAINTAINER="Julien"
+   MAINTAINER="You"
    ```
 3. **Remplacer `assets/icon.png`** par ton icône (PNG 64×64, fond transparent conseillé).
 4. **Écrire ton appli** dans `src/main.py`. Tu peux ajouter d'autres fichiers `.py` ou des ressources dans `src/` et `assets/`.
