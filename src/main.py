@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Point d'entree de l'appli. Remplace ce contenu par ton appli.
+"""App entry point. Replace this content with your own app.
 
-Exemple : un ecran avec un compteur (haut/bas) et la derniere touche appuyee.
-Echap pour quitter (retour au lanceur).
+Example: a screen with a counter (up/down) and the last key pressed.
+Esc to quit (back to the launcher).
 
-Apercu sans Cardputer :  python3 src/main.py --screenshot apercu.png
+Preview without a CardputerZero:  python src/main.py --screenshot preview.png
 """
 import sys
 import time
@@ -35,9 +35,9 @@ class MyApp(cz.App):
         d.text((8, 3), "Mon App", font=F_TITLE, fill=ACCENT)
         d.text((cz.W - 8, 6), time.strftime("%H:%M"), font=F_SMALL, fill=DIM, anchor="ra")
         d.text((cz.W // 2, 80), str(self.count), font=F_BIG, fill=FG, anchor="mm")
-        last = f"derniere touche : {self.last}" if self.last is not None else "appuie sur une touche"
+        last = f"last key: {self.last}" if self.last is not None else "press any key"
         d.text((cz.W // 2, 125), last, font=F_SMALL, fill=DIM, anchor="mm")
-        d.text((cz.W // 2, cz.H - 4), "haut/bas  compteur    Echap  quitter",
+        d.text((cz.W // 2, cz.H - 4), "up/down  counter    Esc  quit",
                font=F_SMALL, fill=DIM, anchor="ms")
         return img
 

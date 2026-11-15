@@ -1,126 +1,135 @@
-# Template — appli Python native pour CardputerZero
+# CardputerZero native Python app template
 
-![L'appli d'exemple « Mon App » dans le lanceur de la CardputerZero](docs/screenshot.jpg)
+🇬🇧 English · [🇫🇷 Français](README.fr.md)
 
-> Projet indépendant, non affilié à M5Stack.
+![The example app "Mon App" in the CardputerZero launcher](docs/screenshot.jpg)
 
-Template de départ pour écrire une **appli Python native** sur la **M5Stack CardputerZero** (Raspberry Pi CM0, Linux) :
+> Independent project, not affiliated with M5Stack.
 
-- ✅ dessine directement sur l'écran LCD (framebuffer `/dev/fb0`, 320×170) avec Pillow ;
-- ✅ lit le clavier interne (evdev brut, sans module supplémentaire) ;
-- ✅ a **sa propre icône dans le lanceur APPLaunch**, comme les applis officielles ;
-- ✅ est empaquetée en **`.deb`** : le système la reconnaît (`apt install`, `apt remove`, mises à jour par numéro de version) ;
-- ✅ s'installe **depuis GitHub en une commande**, sans rien transférer.
+A starter template for writing **native Python apps** on the **M5Stack CardputerZero** (Raspberry Pi CM0, Linux). Your app:
 
-> ⚠️ **Limite à connaître** : le paquet est reconnu par **l'OS (dpkg/apt)**, mais **pas par l'AppStore M5Stack**.
-> L'AppStore n'affiche que les applis de son registre en ligne. Une appli installée avec ce template n'y apparaît donc pas : elle ne se supprime pas depuis le Store, mais avec `sudo apt remove <APP_ID>`.
-> Pour qu'elle apparaisse dans le Store, il faut la publier dans le registre officiel avec l'outil `czdev` de M5Stack (projet *CardputerZero-AppBuilder*). L'appli devient alors publique et doit être validée.
+- ✅ draws directly on the LCD (framebuffer `/dev/fb0`, 320×170) with Pillow
+- ✅ reads the built-in keyboard (raw evdev, no extra module needed)
+- ✅ gets **its own icon in the APPLaunch launcher**, just like the official apps
+- ✅ is packaged as a **`.deb`** that the OS recognizes (`apt install`, `apt remove`, version-based upgrades)
+- ✅ installs **straight from GitHub with one command**, no file transfer needed
+
+**Try it now** on your CardputerZero (installs the example app):
+```sh
+curl -fsSL https://raw.githubusercontent.com/JulienBidouille/cz-python-template/main/get.sh | sh
+```
+
+> ⚠️ **Known limitation:** the package is recognized by **the OS (dpkg/apt)** but **not by the M5Stack AppStore**.
+> The AppStore only lists apps from its online registry, so an app installed with this template won't show up there. You remove it with `sudo apt remove <APP_ID>`, not from the Store.
+> To appear in the Store, the app must be published to the official registry with M5Stack's `czdev` tool (*CardputerZero-AppBuilder* project). It then becomes public and goes through review.
 
 ---
 
-## Structure
+## Layout
 
 ```
 .
-├── app.env          ← identité de l'appli (APP_ID, nom, description, auteur) : SEUL fichier à renommer
-├── VERSION          ← numéro de version (à incrémenter à chaque mise à jour)
+├── app.env          ← app identity (APP_ID, name, description, author): the ONLY file to edit to rename it
+├── VERSION          ← version number (bump it for every update)
 ├── src/
-│   ├── main.py      ← TON APPLI (point d'entrée)
-│   └── cz.py        ← mini-bibliothèque : Screen, Keyboard, App, font(), codes touches
+│   ├── main.py      ← YOUR APP (entry point)
+│   └── cz.py        ← mini-library: Screen, Keyboard, App, font(), key codes
 ├── assets/
-│   └── icon.png     ← icône du lanceur (PNG 64×64 RGBA)
-├── build_deb.sh     ← construit dist/<APP_ID>_<VERSION>_all.deb
-├── get.sh           ← installation/mise à jour depuis GitHub (curl | sh)
-├── dev.sh           ← lance l'appli depuis les sources, pour développer
-├── .gitattributes   ← force les fins de ligne Unix (indispensable si tu édites sous Windows)
+│   └── icon.png     ← launcher icon (64×64 RGBA PNG)
+├── docs/            ← README pictures
+├── build_deb.sh     ← builds dist/<APP_ID>_<VERSION>_all.deb
+├── get.sh           ← install/update from GitHub (curl | sh)
+├── dev.sh           ← runs the app from source while developing
+├── .gitattributes   ← forces Unix line endings (essential if you edit on Windows)
 └── .gitignore
 ```
 
-### Où atterrissent les fichiers sur la Cardputer
+### Where the files end up on the device
 
-| Chemin | Contenu |
+| Path | Content |
 |---|---|
-| `/usr/share/APPLaunch/bin/<APP_ID>` | petit script de lancement (le `Exec=` du `.desktop`) |
-| `/usr/share/APPLaunch/share/<APP_ID>/` | tout `src/` + `assets/` |
-| `/usr/share/APPLaunch/applications/<APP_ID>.desktop` | fiche lue par le lanceur (générée depuis `app.env`) |
-| `/usr/share/APPLaunch/share/images/<APP_ID>.png` | icône affichée dans le lanceur |
+| `/usr/share/APPLaunch/bin/<APP_ID>` | small launch script (the `Exec=` of the `.desktop`) |
+| `/usr/share/APPLaunch/share/<APP_ID>/` | all of `src/` + `assets/` |
+| `/usr/share/APPLaunch/applications/<APP_ID>.desktop` | launcher entry (generated from `app.env`) |
+| `/usr/share/APPLaunch/share/images/<APP_ID>.png` | icon shown in the launcher |
 
 ---
 
-## Démarrage rapide
+## Quick start
 
-1. **Copier le template** dans un nouveau dépôt Git.
-2. **Éditer `app.env`** :
+1. Click **Use this template** to create your own repository.
+2. **Edit `app.env`**:
    ```sh
-   APP_ID=meteo            # minuscules, chiffres, tirets
-   APP_NAME="Météo"
-   APP_DESC="Petite station météo"
+   APP_ID=weather          # lowercase letters, digits, dashes
+   APP_NAME="Weather"
+   APP_DESC="Tiny weather station"
    MAINTAINER="You"
    ```
-3. **Remplacer `assets/icon.png`** par ton icône (PNG 64×64, fond transparent conseillé).
-4. **Écrire ton appli** dans `src/main.py`. Tu peux ajouter d'autres fichiers `.py` ou des ressources dans `src/` et `assets/`.
-5. **Mettre ton dépôt** dans `get.sh` : `REPO="ton-user/ton-repo"` (ici `JulienBidouille/cz-python-template`).
+3. **Replace `assets/icon.png`** with your icon (64×64 PNG, transparent background recommended).
+4. **Write your app** in `src/main.py`. You can add more `.py` files or resources in `src/` and `assets/`.
+5. **Set your repository** in `get.sh`: `REPO="your-user/your-repo"`.
 
 ---
 
-## Écrire l'appli
+## Writing the app
 
-`src/main.py` hérite de `cz.App` : tu surcharges deux méthodes.
+`src/main.py` subclasses `cz.App` and overrides two methods:
 
 ```python
 import cz
 from PIL import Image, ImageDraw
 
 class MyApp(cz.App):
-    def draw(self):                  # renvoie une image 320x170
+    def draw(self):                  # returns a 320x170 image
         img = Image.new("RGB", (cz.W, cz.H), (0, 0, 0))
-        ImageDraw.Draw(img).text((10, 10), "Salut !", font=cz.font(20), fill="white")
+        ImageDraw.Draw(img).text((10, 10), "Hello!", font=cz.font(20), fill="white")
         return img
 
-    def on_key(self, code):          # False = quitter (retour au lanceur)
+    def on_key(self, code):          # return False to quit (back to the launcher)
         return code not in cz.BACK_KEYS
 
 MyApp().run()
 ```
 
-- `draw()` est rappelée après chaque touche, et au moins toutes les `fps_timeout` secondes (1 s par défaut) pour les écrans qui bougent seuls.
-- Touches prêtes à l'emploi : `cz.UP_KEYS`, `DOWN_KEYS`, `LEFT_KEYS`, `RIGHT_KEYS`, `OK_KEYS`, `BACK_KEYS`. Les flèches sont aussi accessibles via `;` `.` `,` `/`.
-- À la sortie, `cz.App` libère le clavier et efface l'écran. Le lanceur reprend la main grâce à `Sysplause=true` dans le `.desktop`.
-- **Aperçu sans Cardputer** (sur PC, avec Pillow et numpy) :
+- `draw()` is called after every key press, and at least every `fps_timeout` seconds (1 s by default) for screens that update on their own.
+- Ready-made key sets: `cz.UP_KEYS`, `DOWN_KEYS`, `LEFT_KEYS`, `RIGHT_KEYS`, `OK_KEYS`, `BACK_KEYS`. Arrows also work through `;` `.` `,` `/`.
+- On exit, `cz.App` releases the keyboard and clears the screen. The launcher takes over again thanks to `Sysplause=true` in the `.desktop`.
+- **Preview without a CardputerZero** (on a PC with Pillow and numpy, Windows included):
   ```sh
-  cd src && python3 main.py --screenshot apercu.png
+  pip install pillow numpy
+  python src/main.py --screenshot preview.png
   ```
 
-### Développer en direct sur la Cardputer (SSH)
+### Live development on the device (SSH)
 
 ```sh
-git clone https://github.com/JulienBidouille/cz-python-template && cd cz-python-template
+git clone https://github.com/your-user/your-repo && cd your-repo
 sh dev.sh
 ```
-`dev.sh` met le lanceur en pause, lance `src/main.py`, puis relance le lanceur quand tu quittes (Échap).
+`dev.sh` pauses the launcher, runs `src/main.py`, then restarts the launcher when you quit (Esc).
 
 ---
 
-## Construire et installer le paquet
+## Build and install the package
 
-Sur la Cardputer :
+On the CardputerZero:
 ```sh
 sh build_deb.sh
 sudo apt install ./dist/<APP_ID>_<VERSION>_all.deb
-systemctl --user restart APPLaunch        # pour que l'icône apparaisse
+systemctl --user restart APPLaunch        # makes the icon appear
 ```
 
-## Installer depuis GitHub (sans rien transférer)
+## Install from GitHub (no file transfer)
 
-Le dépôt doit être **public**. Sur la Cardputer :
+The repository must be **public**. On the CardputerZero:
 ```sh
-curl -fsSL https://raw.githubusercontent.com/JulienBidouille/cz-python-template/main/get.sh | sh
+curl -fsSL https://raw.githubusercontent.com/your-user/your-repo/main/get.sh | sh
 ```
-`get.sh` télécharge le dépôt, construit le `.deb`, l'installe avec `apt` (dépendances incluses) et relance le lanceur.
+`get.sh` downloads the repository, builds the `.deb`, installs it with `apt` (dependencies included) and restarts the launcher.
 
-**Mise à jour** : incrémente `VERSION`, pousse sur GitHub, puis relance la même commande.
+**Updating:** bump `VERSION`, push to GitHub, then run the same command again.
 
-## Désinstaller
+## Uninstall
 
 ```sh
 sudo apt remove <APP_ID>
@@ -129,16 +138,20 @@ systemctl --user restart APPLaunch
 
 ---
 
-## Notes techniques
+## Technical notes
 
-- **Écran** : `/dev/fb0` (= `/dev/fb_lcd`), 320×170, RGB565 (16 bits), stride 640. `cz.Screen` convertit l'image Pillow avec numpy.
-- **Clavier** : `/dev/input/cardputer-zero-internal`, codes touches Linux standard (`input-event-codes.h`). `cz.Keyboard` prend l'exclusivité (`EVIOCGRAB`), donc le lanceur ne reçoit pas les touches pendant que l'appli tourne.
-- **Utilisateur** : le lanceur est un service systemd utilisateur (`APPLaunch.service`). L'appli tourne avec ton utilisateur, qui doit être dans les groupes `video` et `input` (c'est le cas par défaut).
-- **Dépendances** : `python3`, `python3-numpy`, `python3-pil`, déjà présents sur l'image CardputerZero. Pour en ajouter, complète la ligne `Depends:` dans `build_deb.sh`.
+- **Display:** `/dev/fb0` (= `/dev/fb_lcd`), 320×170, RGB565 (16-bit), stride 640. `cz.Screen` converts the Pillow image with numpy.
+- **Keyboard:** `/dev/input/cardputer-zero-internal`, standard Linux key codes (`input-event-codes.h`). `cz.Keyboard` grabs the device (`EVIOCGRAB`), so the launcher doesn't receive keys while your app runs.
+- **User:** the launcher is a systemd user service (`APPLaunch.service`). The app runs as your user, who must be in the `video` and `input` groups (the default).
+- **Dependencies:** `python3`, `python3-numpy`, `python3-pil`, already on the CardputerZero image. To add more, extend the `Depends:` line in `build_deb.sh` (use `apt` packages, not `pip`).
 
-## Pièges courants
+## Common pitfalls
 
-- **Scripts qui plantent avec `\r` ou `bad interpreter`** : fins de ligne Windows. Le `.gitattributes` fourni les corrige au commit. En cas de doute : `sed -i 's/\r$//' *.sh`.
-- **Lancer les scripts avec `sh`** (`sh build_deb.sh`) : Git sous Windows ne conserve pas toujours le droit d'exécution.
-- **`apt` dit que c'est déjà à jour** : tu as oublié d'incrémenter `VERSION`. `get.sh` force la réinstallation, mais le numéro de version reste la référence.
-- **L'icône n'apparaît pas** : relance le lanceur (`systemctl --user restart APPLaunch`) et vérifie que `<APP_ID>.desktop` est bien dans `/usr/share/APPLaunch/applications/`.
+- **Scripts fail with `\r` or `bad interpreter`:** Windows line endings. The provided `.gitattributes` fixes them on commit. If in doubt: `sed -i 's/\r$//' *.sh`.
+- **Run scripts with `sh`** (`sh build_deb.sh`): Git on Windows doesn't always keep the executable bit.
+- **`apt` says it's already up to date:** you forgot to bump `VERSION`. `get.sh` forces a reinstall, but the version number is what counts.
+- **The icon doesn't show up:** restart the launcher (`systemctl --user restart APPLaunch`) and check that `<APP_ID>.desktop` is in `/usr/share/APPLaunch/applications/`.
+
+## License
+
+See [LICENSE](LICENSE).

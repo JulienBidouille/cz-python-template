@@ -1,22 +1,22 @@
 #!/bin/sh
-# Construit dist/<APP_ID>_<VERSION>_all.deb a partir de src/, assets/, app.env et VERSION.
-# A lancer sur la Cardputer (ou tout Linux avec dpkg-deb).
+# Builds dist/<APP_ID>_<VERSION>_all.deb from src/, assets/, app.env and VERSION.
+# Run it on the CardputerZero (or any Linux with dpkg-deb).
 set -e
 cd "$(dirname "$0")"
-eval "$(tr -d '\r' < app.env)"          # tolere les fins de ligne Windows
+eval "$(tr -d '\r' < app.env)"          # tolerates Windows line endings
 V=$(tr -d ' \r\n' < VERSION)
 ROOT=build/$APP_ID
 SHARE=/usr/share/APPLaunch/share/$APP_ID
 
 rm -rf build && mkdir -p "$ROOT/DEBIAN" dist
 
-# Code + ressources de l'appli
+# App code + resources
 mkdir -p "$ROOT$SHARE"
 cp -r src/. "$ROOT$SHARE/"
 cp -r assets "$ROOT$SHARE/assets"
 find "$ROOT$SHARE" -name '__pycache__' -prune -exec rm -rf {} +
 
-# Lanceur executable (Exec du .desktop)
+# Executable launcher (the .desktop Exec)
 mkdir -p "$ROOT/usr/share/APPLaunch/bin"
 cat > "$ROOT/usr/share/APPLaunch/bin/$APP_ID" <<LAUNCH
 #!/bin/sh
@@ -25,7 +25,7 @@ exec /usr/bin/python3 $SHARE/main.py "\$@"
 LAUNCH
 chmod 755 "$ROOT/usr/share/APPLaunch/bin/$APP_ID"
 
-# Icone + fiche pour le lanceur APPLaunch
+# Icon + APPLaunch launcher entry
 install -D -m 644 assets/icon.png "$ROOT/usr/share/APPLaunch/share/images/$APP_ID.png"
 mkdir -p "$ROOT/usr/share/APPLaunch/applications"
 cat > "$ROOT/usr/share/APPLaunch/applications/$APP_ID.desktop" <<DESK
@@ -41,7 +41,7 @@ Categories=Utility;
 StartupNotify=false
 DESK
 
-# Metadonnees Debian
+# Debian metadata
 cat > "$ROOT/DEBIAN/control" <<CTRL
 Package: $APP_ID
 Version: $V
@@ -55,5 +55,5 @@ CTRL
 
 dpkg-deb --root-owner-group --build "$ROOT" "dist/${APP_ID}_${V}_all.deb" >/dev/null
 rm -rf build
-echo "OK : dist/${APP_ID}_${V}_all.deb"
-echo "Installer : sudo apt install ./dist/${APP_ID}_${V}_all.deb && systemctl --user restart APPLaunch"
+echo "OK: dist/${APP_ID}_${V}_all.deb"
+echo "Install: sudo apt install ./dist/${APP_ID}_${V}_all.deb && systemctl --user restart APPLaunch"
