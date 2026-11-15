@@ -1,0 +1,4 @@
+# Fins de ligne Unix obligatoires (les scripts sh plantent avec CRLF)
+* text=auto eol=lf
+*.png binary
+*.deb binary
