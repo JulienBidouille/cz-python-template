@@ -2,6 +2,10 @@
 
 🇬🇧 English · [🇫🇷 Français](README.fr.md)
 
+**A template for building, packaging and deploying a Python app on a pocket-sized Linux computer.**
+
+It covers the whole path from source code to an installed app: Python code, shell scripts, a Debian package (`.deb`) managed by `apt`, a restart of the systemd user service, and installation from GitHub.
+
 ![The example app "Mon App" in the CardputerZero launcher](docs/screenshot.jpg)
 
 > Independent project, not affiliated with M5Stack.
@@ -14,10 +18,13 @@ A starter template for writing **native Python apps** on the **M5Stack Cardputer
 - ✅ is packaged as a **`.deb`** that the OS recognizes (`apt install`, `apt remove`, version-based upgrades)
 - ✅ installs **straight from GitHub with one command**, no file transfer needed
 
-**Try it now** on your CardputerZero (installs the example app):
+**Try it now** on your CardputerZero (installs the example app). Download the script, read it, then run it:
 ```sh
-curl -fsSL https://raw.githubusercontent.com/JulienBidouille/cz-python-template/main/get.sh | sh
+curl -fsSLO https://raw.githubusercontent.com/JulienBidouille/cz-python-template/main/get.sh
+less get.sh
+sh get.sh
 ```
+The script uses `sudo` to install the package, so check what it does first. If you already trust this repository, the short version is `curl -fsSL https://raw.githubusercontent.com/JulienBidouille/cz-python-template/main/get.sh | sh`.
 
 > ⚠️ **Known limitation:** the package is recognized by **the OS (dpkg/apt)** but **not by the M5Stack AppStore**.
 > The AppStore only lists apps from its online registry, so an app installed with this template won't show up there. You remove it with `sudo apt remove <APP_ID>`, not from the Store.

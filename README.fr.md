@@ -2,6 +2,10 @@
 
 [🇬🇧 English](README.md) · 🇫🇷 Français
 
+**Un modèle pour créer, empaqueter et déployer une application Python sur un ordinateur Linux de poche.**
+
+Il couvre tout le parcours, du code source à l'appli installée : code Python, scripts shell, paquet Debian (`.deb`) géré par `apt`, redémarrage du service systemd utilisateur et installation depuis GitHub.
+
 ![L'appli d'exemple « Mon App » dans le lanceur de la CardputerZero](docs/screenshot.jpg)
 
 > Projet indépendant, non affilié à M5Stack.
@@ -14,10 +18,13 @@ Template de départ pour écrire une **appli Python native** sur la **M5Stack Ca
 - ✅ est empaquetée en **`.deb`** : le système la reconnaît (`apt install`, `apt remove`, mises à jour par numéro de version) ;
 - ✅ s'installe **depuis GitHub en une commande**, sans rien transférer.
 
-**À essayer tout de suite** sur ta CardputerZero (installe l'appli d'exemple) :
+**À essayer tout de suite** sur ta CardputerZero (installe l'appli d'exemple). Télécharge le script, lis-le, puis lance-le :
 ```sh
-curl -fsSL https://raw.githubusercontent.com/JulienBidouille/cz-python-template/main/get.sh | sh
+curl -fsSLO https://raw.githubusercontent.com/JulienBidouille/cz-python-template/main/get.sh
+less get.sh
+sh get.sh
 ```
+Le script utilise `sudo` pour installer le paquet : vérifie donc d'abord ce qu'il fait. Si tu fais déjà confiance à ce dépôt, la version courte est `curl -fsSL https://raw.githubusercontent.com/JulienBidouille/cz-python-template/main/get.sh | sh`.
 
 > ⚠️ **Limite à connaître** : le paquet est reconnu par **l'OS (dpkg/apt)**, mais **pas par l'AppStore M5Stack**.
 > L'AppStore n'affiche que les applis de son registre en ligne. Une appli installée avec ce template n'y apparaît donc pas : elle ne se supprime pas depuis le Store, mais avec `sudo apt remove <APP_ID>`.
